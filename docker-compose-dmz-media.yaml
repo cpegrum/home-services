@@ -76,7 +76,7 @@ services:
     dns:
       - 10.10.20.4  # bind DNS container
   tdarr:
-    image: haveagitgat/tdarr:3.08.00
+    image: haveagitgat/tdarr:3.11.00
     container_name: tdarr
     restart: unless-stopped
     security_opt:

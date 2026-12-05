@@ -22,7 +22,7 @@ services:
       akauntingnet:
         ipv4_address: 10.10.50.2
   mariadb:
-    image: mariadb:13.0.2
+    image: mariadb:13.1.2
     container_name: mariadb
     restart: unless-stopped
     security_opt:
