@@ -1,7 +1,7 @@
 name: dmz-ai
 services:
   ollama:
-    image: ollama/ollama:0.40.16
+    image: ollama/ollama:0.40.21
     container_name: ollama
     restart: unless-stopped
     security_opt:
@@ -24,7 +24,7 @@ services:
       ainet:
         ipv4_address: 10.10.30.2
   open-webui:
-    image: ghcr.io/open-webui/open-webui:0.13.4
+    image: ghcr.io/open-webui/open-webui:0.13.5
     container_name: open-webui
     restart: unless-stopped
     security_opt:
