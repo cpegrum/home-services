@@ -42,7 +42,7 @@ services:
       akauntingnet:
         ipv4_address: 10.10.50.3
   swag:
-    image: linuxserver/swag:5.10.0
+    image: linuxserver/swag:5.11.0
     container_name: swag-bookkeeping
     restart: unless-stopped
     security_opt:
