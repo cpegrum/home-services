@@ -6,12 +6,13 @@ This Repo contains my home server docker setup and currently has the following s
 * Ollama and Open WebUI AI server with SWAG reverse proxy
 * Plex media server with SWAG reverse proxy
 * Crowdsec + Swag reverse proxy
+* TP-Link Omada network controller
 
 
 ## General Setup
-Each `docker-compose-*.yaml` file is its own stack with its own project name (`bookkeeping`, `dmz-ai`, `dmz-media`, `plex`, `proxy-waf`), so always pass the file: `docker compose -f docker-compose-<stack>.yaml up -d`.
+Each `docker-compose-*.yaml` file is its own stack with its own project name (`bookkeeping`, `dmz-ai`, `dmz-media`, `omada`, `plex`, `proxy-waf`), so always pass the file: `docker compose -f docker-compose-<stack>.yaml up -d`.
 
-Every stack has its own SWAG container (`swag-<stack>`) that publishes ports `80` and `443`, so **only run one stack per host** (or merge the proxy confs into a single SWAG).
+Every stack has its own SWAG container (`swag-<stack>`) that publishes ports `80` and `443`, so **only run one stack per host** (or merge the proxy confs into a single SWAG). The `omada` stack is the exception: it has no SWAG and can run next to any other stack.
 
 > **Upgrading from before stacks had their own project names:** the stacks used to all share the `home-services` project. Before starting a stack with the new files, stop the old containers with `docker compose -p home-services -f docker-compose-<stack>.yaml down` (do **not** add `-v`). Data in `./temp-data` and the Akaunting volumes (`home-services_akaunting-*`, whose names are pinned) is kept.
 
@@ -54,6 +55,13 @@ This setup is done via the `docker-compose-bookkeeping.yaml` file located in the
 * SWAG: reverse proxy which provides TLS for Akaunting via `akaunting.<your domain>`.
 
 To see more information on how to set this up check out the documentation [here](./docs/bookkeeping-server-setup.md). Encrypted backups are covered [here](./docs/akaunting-backup.md).
+
+### Omada Controller
+This setup is done via the `docker-compose-omada.yaml` file located in the root of this repo. It contains the following container:
+
+* Omada Controller: TP-Link Omada Software Controller for managing Omada access points, switches and gateways. It uses host networking so it can discover devices on the LAN, and its web UI is at `https://<server IP>:8043` (LAN only, no SWAG).
+
+To see more information on how to set this up, including moving from the old standalone `omada-controller` repo, check out the documentation [here](./docs/omada-setup.md).
 
 ### Crowdsec + Swag
 This setup is done via the `docker-compose-proxy-waf.yaml` file located in the root of this repo. it container the following containers:
