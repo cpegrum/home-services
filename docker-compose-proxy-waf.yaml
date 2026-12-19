@@ -1,7 +1,7 @@
 name: proxy-waf
 services:
   swag:
-    image: linuxserver/swag:5.10.0
+    image: linuxserver/swag:5.11.0
     container_name: swag-waf
     restart: unless-stopped
     security_opt:
@@ -36,7 +36,7 @@ services:
       - ./services/reverse-proxy/proxy-waf-plex.subdomain.conf:/config/nginx/proxy-confs/plex.subdomain.conf
       - ./services/reverse-proxy/proxy-waf-open-webui.subdomain.conf:/config/nginx/proxy-confs/open-webui.subdomain.conf
   crowdsec:
-      image: crowdsecurity/crowdsec:v1.8.2
+      image: crowdsecurity/crowdsec:v1.8.3
       container_name: crowdsec
       restart: unless-stopped
       depends_on:
